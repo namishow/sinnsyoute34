@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：文治政治と経済の発展</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #311042 0%, #5b21b6 45%, #b45309 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-amber-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-coins"></i> 高校日本史探究 プリントNo.34 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>文治政治と経済の発展 マスタークイズ</span>
+        </h1>
+        <p class="text-purple-100 text-xs md:text-sm mt-1">徳川綱吉（元禄時代）・新井白石（正徳の政治）から、新田開発・農具・四木三草・問屋制家内工業・蔵物・三貨・五街道・海運・三都まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-purple-700 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-scroll"></i><i class="fa-solid fa-sack-dollar"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">文治政治と経済の発展 全25問クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                プリントNo.34のボリューミーな全範囲を網羅した4択小テストです。<br>
+                徳川綱吉（湯島聖堂・貞享暦・生類憐みの令・荻原重秀と元禄小判・赤穂事件・宝永噴火）、新井白石（正徳の政治・閑院宮家・朝鮮通信使・正徳小判・海舶互市新例）から、農業（新田・農具・金肥・『農業全書』・四木三草）、漁業・製塩・鉱業・問屋制家内工業、商業（蔵物と納屋物・札差・卸売市場・株仲間・三井／鴻池／住友）、三貨と両替商、五街道・海運（菱垣／樽廻船・東廻り／西廻り・河村瑞賢・角倉了以）・飛脚・三都まで徹底出題！
+            </p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-4 mb-6 text-left border border-purple-200">
+                <h3 class="font-bold text-purple-900 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-amber-500"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-purple-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによる正解・不正解のBGM効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント34要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-purple-700 to-amber-600 hover:from-purple-600 hover:to-amber-500 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-purple-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-purple-700 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 25</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-white text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音オン/オフ" class="text-gray-500 hover:text-purple-700 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-purple-700 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-purple-700 tracking-wider uppercase">文治政治と経済の発展 (No.34)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-800 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-purple-700 mb-4">ランク判定中...</p>
+
+            <div class="bg-purple-50/90 rounded-2xl p-5 mb-5 border border-purple-200">
+                <div class="text-xs text-purple-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-purple-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-purple-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-purple-950">25問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-purple-700 hover:bg-purple-600 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント34要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-purple-100/80 text-xs">
+        高校日本史探究 授業プリントNo.34「文治政治と経済の発展」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-purple-700"></i> 文治政治と経済の発展（No.34）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">プリント34の最重要ポイントを一気に整理しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-purple-50 rounded-xl border border-purple-200">
+                    <span class="font-bold text-purple-900 block mb-1">📜 1. 徳川綱吉（元禄時代）と新井白石（正徳の政治）</span>
+                    <ul class="list-disc list-inside space-y-1 text-purple-950">
+                        <li><b>5代徳川綱吉（1680〜1709）</b>：大老<b>堀田正俊</b>を登用し賞罰厳明の政治、のち側用人<b>柳沢吉保</b>を重用。武家諸法度（天和令・1683）で「<b>文武忠孝</b>」を奨励。<b>湯島聖堂</b>（林鳳岡＝大学頭）、天文方（<b>渋川春海</b>〔安井算哲〕が<b>貞享暦</b>作成）、歌学方（<b>北村季吟</b>）。服忌令・<b>生類憐みの令</b>（1685〜）。大嘗会（221年ぶり）・賀茂葵祭（192年ぶり）再興。財政難に対し勘定吟味役→勘定奉行の<b>荻原重秀</b>が金銀含有率を下げた<b>元禄小判</b>（1695）を鋳造し出目（改鋳益）を得たが物価騰貴を招く。1702年<b>赤穂事件</b>、1707年<b>宝永富士山大噴火</b>（諸国高役金）。</li>
+                        <li><b>6代家宣・7代家継＝正徳の政治</b>：侍講<b>新井白石</b>と側用人<b>間部詮房</b>が主導。生類憐みの令廃止（1709）、<b>閑院宮家</b>創設（1710）、朝鮮通信使の待遇簡素化と将軍呼称の「<b>日本国王</b>」変更（1711）、<b>正徳小判</b>（1714）で慶長小判の水準に復帰、<b>海舶互市新例</b>（長崎新令・1715：清30隻・銀6000貫、オランダ2隻・銀3000貫に制限）。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
+                    <span class="font-bold text-emerald-900 block mb-1">🌾 2. 農業・漁業・鉱業・手工業の発展</span>
+                    <ul class="list-disc list-inside space-y-1 text-emerald-950">
+                        <li><b>農業</b>：代官見立新田・村請新田・町人請負新田など<b>新田開発</b>、<b>箱根用水</b>・<b>見沼代用水</b>などの灌漑整備。肥料は<b>金肥</b>（<b>干鰯・油粕</b>）。新農具は深耕用の<b>備中鍬</b>、脱穀用の<b>千歯扱</b>、選別用の<b>唐箕・千石簁</b>、灌漑用の<b>踏車</b>。宮崎安貞の農書『<b>農業全書</b>』。</li>
+                        <li><b>商品作物・林業・漁業・製塩</b>：<b>四木</b>（桑・楮・漆・茶）と<b>三草</b>（紅花・藍・麻）、木綿・煙草・菜種・藺草。木曽の檜、吉野・秋田の杉。網漁の普及（網元・網子制度）、九十九里浜の鰯地曳網（→干鰯）、<b>入浜塩田</b>。</li>
+                        <li><b>鉱業・手工業</b>：出雲の<b>たたら製鉄</b>。直営鉱山（佐渡・伊豆金山、生野・石見・院内銀山、足尾・阿仁銅山）、民間請負の<b>別子銅山</b>（伊予・<b>住友家</b>＝泉屋）。<b>問屋制家内工業</b>の普及と藩の専売制。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-900 block mb-1">🚢 3. 商業・貨幣・金融・交通・都市（三都）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>商業・豪商</b>：領主の<b>蔵物</b>（大坂の<b>蔵屋敷</b>・<b>蔵元</b>・<b>掛屋</b>、幕府の蔵米と江戸浅草の<b>札差</b>）と一般商品の<b>納屋物</b>。卸売市場（大坂の<b>堂島</b>〔米〕・天満〔青物〕・雑魚場〔魚〕、江戸の<b>日本橋</b>〔魚〕・<b>神田</b>〔青物〕）。株仲間（大坂の<b>二十四組問屋</b>・江戸の<b>十組問屋</b>）。豪商（<b>三井</b>〔伊勢松坂→江戸越後屋呉服店・両替商〕、<b>鴻池</b>〔大坂酒造・両替・蔵元掛屋〕、<b>住友</b>〔銅商泉屋・別子銅山〕）。</li>
+                        <li><b>貨幣・金融</b>：三貨制度（<b>金座</b>〔後藤庄三郎〕の小判・一分金、<b>銀座</b>〔大黒常是〕の丁銀・豆板銀＝秤量貨幣、<b>銭座</b>の寛永通宝）。江戸の<b>金遣い</b>と大坂の<b>銀遣い</b>、諸藩の<b>藩札</b>。<b>本両替</b>（大名貸・為替・大坂の十人両替）と銭両替。</li>
+                        <li><b>交通・三都</b>：<b>五街道</b>（東海道・中山道・甲州道中・日光道中・奥州道中＝道中奉行管轄、日本橋起点）、宿駅・伝馬制・<b>問屋場</b>・助郷、大名用の<b>本陣</b>と一般用の旅籠屋、関所（「入鉄砲に出女」）。海運は<b>菱垣廻船・樽廻船</b>（南海路）、<b>東廻り海運</b>・<b>西廻り海運</b>（北前船）を整備した<b>河村瑞賢</b>、河川水運（富士川・高瀬川）の<b>角倉了以</b>。飛脚（継飛脚・大名飛脚・町飛脚）。<b>三都</b>（江戸＝将軍のお膝元・約100万、京都＝宗教・工業都市・約40万、大坂＝天下の台所・約35万）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Web Audio API Sound Effects & BGM System
+        // ==========================================
+        class SoundManager {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playTone(freq, type, startTime, duration, volume = 0.2) {
+                if (!this.enabled || !this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, startTime);
+
+                gain.gain.setValueAtTime(volume, startTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(startTime);
+                osc.stop(startTime + duration);
+            }
+
+            // 正解ファンファーレチャイム
+            playCorrect() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(523.25, 'triangle', now, 0.14, 0.25);        // C5
+                this.playTone(659.25, 'triangle', now + 0.08, 0.14, 0.25); // E5
+                this.playTone(783.99, 'triangle', now + 0.16, 0.14, 0.25); // G5
+                this.playTone(1046.50, 'sine', now + 0.24, 0.4, 0.28);     // C6
+            }
+
+            // 不正解ブザー音
+            playWrong() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                this.playTone(155.56, 'sawtooth', now, 0.2, 0.2);          // D#3
+                this.playTone(130.81, 'sawtooth', now + 0.18, 0.35, 0.22); // C3
+            }
+
+            // テスト完了ファンファーレ
+            playFinish() {
+                this.init();
+                if (!this.enabled) return;
+                const now = this.ctx.currentTime;
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    this.playTone(freq, 'triangle', now + i * 0.11, i === notes.length - 1 ? 0.5 : 0.16, 0.22);
+                });
+            }
+        }
+
+        const sound = new SoundManager();
+
+        function toggleSound() {
+            sound.enabled = !sound.enabled;
+            const icon = document.getElementById('sound-icon');
+            if (sound.enabled) {
+                icon.className = 'fa-solid fa-volume-high text-purple-700';
+                sound.init();
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-gray-400';
+            }
+        }
+
+        // ==========================================
+        // Master Quiz Data (25 Questions - Sheet No.34)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. 5代将軍徳川綱吉の文治政治と側用人 (No.34)",
+                question: "5代将軍徳川綱吉の政治体制および文治主義の推進に関する説明として、誤っているものはどれか？",
+                correctAnswer: "1683年の武家諸法度（天和令）では「文武弓馬の道」を第一条に掲げて武断政治への回帰を宣言し、湯島聖堂を閉鎖した。",
+                dummyAnswers: [
+                    "治世の初期には大老に堀田正俊を登用して大名・幕臣の綱紀を粛正し、堀田の死後は側用人に柳沢吉保を登用して将軍親政を強めた。",
+                    "1683年の武家諸法度（天和令）では、従来の「文武弓馬の道」を「文武忠孝を励し、礼儀を正すべき事」へと改め、儒学の振興を図った。",
+                    "湯島聖堂を建設して林鳳岡（信篤）を大学頭に任じたほか、天文方に渋川春海（安井算哲）、歌学方に北村季吟を登用した。"
+                ],
+                explanation: "綱吉は1683年の武家諸法度（天和令）で「文武弓馬の道」を「文武忠孝を励し、礼儀を正すべき事」に改め、湯島聖堂を建設するなど儒学・文治主義を大きく推進しました！"
+            },
+            {
+                category: "2. 綱吉期の法令・暦・朝廷儀礼・社会事件 (No.34)",
+                question: "徳川綱吉の時代（元禄時代）の出来事や制度に関する説明として、誤っているものはどれか？",
+                correctAnswer: "渋川春海（安井算哲）が明の暦をそのまま採用した天保暦を作成し、大嘗会や賀茂葵祭などの朝廷儀礼を全面禁止した。",
+                dummyAnswers: [
+                    "天文方に登用された渋川春海（安井算哲）は、日本独自の観測に基づく初めての暦である貞享暦（1684年）を作成した。",
+                    "儒教道徳に基づき喪に服する期間を定めた服忌令や、極端な動物愛護を命じる生類憐みの令（1685年〜）を発布した。",
+                    "朝幕関係の融和のため大嘗会（1687年・221年ぶり）や賀茂葵祭（1694年・192年ぶり）を再興した一方、1702年には赤穂事件が発生し、1707年には宝永の富士山大噴火で諸国高役（国役）金を課した。"
+                ],
+                explanation: "渋川春海が作成した日本独自の暦は「貞享暦（1684年）」であり、大嘗会や賀茂葵祭は霊元天皇らの悲願を受けて「再興」されました！"
+            },
+            {
+                category: "3. 元禄の貨幣改鋳と荻原重秀 (No.34)",
+                question: "徳川綱吉期の幕府財政難と貨幣改鋳に関する説明として、正しいものはどれか？",
+                correctAnswer: "明暦の大火（1657年）後の復興支出や寺社造営、鉱山産出量の減少による財政難を補うため、勘定吟味役から勘定奉行となった荻原重秀の建議で金銀含有率を下げた元禄小判（1695年）などを鋳造して改鋳益（出目）を得たが、通貨量増大により物価騰貴を招いた。",
+                dummyAnswers: [
+                    "荻原重秀は慶長小判の金含有率（84.29%）をさらに95%以上へ引き上げた元禄小判を鋳造したため、深刻なデフレ（物価下落）が発生した。",
+                    "元禄期の幕府財政は佐渡金山からの莫大な産出量によって黒字が続いていたため、貨幣改鋳は一度も行われなかった。",
+                    "元禄小判は1600年に徳川家康が鋳造した最初の統一金貨であり、荻原重秀はそれを廃止してすべて藩札に切り替えた。"
+                ],
+                explanation: "荻原重秀が1695年に鋳造した元禄小判は、金含有率を84.29%から57.37%へ下げて「出目（改鋳益）」を得るもので、財政難を一時的に救ったものの物価騰貴を引き起こしました。"
+            },
+            {
+                category: "4. 新井白石と正徳の政治 (No.34)",
+                question: "6代将軍徳川家宣・7代家継のもとで侍講・新井白石と側用人・間部詮房が進めた「正徳の政治」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "新井白石は朝廷との対立を深めるため閑院宮家を廃止し、朝鮮通信使の待遇を従来よりもはるかに豪華なものへと改めた。",
+                dummyAnswers: [
+                    "1709年に家宣が将軍に就任すると直ちに生類憐みの令を廃止し、儒教的な礼楽政治の確立をめざして儀式・典礼を整備した。",
+                    "皇統断絶の危機に備えて1710年に閑院宮家を創設して朝幕関係の融和を図り、1711年には朝鮮通信使の待遇簡素化と将軍の外交称号の「日本国王」への変更を行った。",
+                    "1714年に金銀含有率を慶長小判の水準（84.29%）に戻す正徳小判を鋳造し、1715年には長崎での金銀流出を防ぐため海舶互市新例（長崎新令）を発布した。"
+                ],
+                explanation: "新井白石は1710年に「閑院宮家」を創設して朝廷と融和し、1711年には財政負担軽減などのため朝鮮通信使の待遇を「簡素化」しました！"
+            },
+            {
+                category: "5. 海舶互市新例（長崎新令・正徳新令） (No.34)",
+                question: "1715年に新井白石が発布した「海舶互市新例（長崎新令・正徳新令）」における長崎貿易の制限内容として、正しいものはどれか？",
+                correctAnswer: "清（中国）船を年間30隻・貿易額銀6000貫、オランダ船を年間2隻・貿易額銀3000貫までに制限し、信牌（貿易許可証）を与えて金銀・銅の海外流出を抑制した。",
+                dummyAnswers: [
+                    "オランダ船を年間30隻・銀6000貫、清船を年間2隻・銀3000貫までに制限し、ポルトガル船の長崎来航を再び許可した。",
+                    "長崎貿易の貿易額制限をすべて撤廃し、日本の銀・銅を無制限に輸出する自由貿易体制へ転換した。",
+                    "清船・オランダ船ともに長崎への来航を全面禁止し、すべての貿易を対馬藩と松前藩に移管した。"
+                ],
+                explanation: "海舶互市新例（1715年）では「清＝年間30隻・銀高6000貫」「オランダ＝年間2隻・銀高3000貫」と定めて金銀・銅の流出を抑えました！"
+            },
+            {
+                category: "6. 新田開発と灌漑施設の整備 (No.34)",
+                question: "江戸時代における耕地面積の拡大（新田開発と灌漑整備）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "新田開発はすべて幕府直轄の武士のみによって行われ、村請新田や町人請負新田は法律で全面的に禁止されていた。",
+                dummyAnswers: [
+                    "江戸初期から18世紀初頭にかけて全国の耕地面積は大きく増加し、代官見立新田・村請新田・町人請負新田など多様な形態の新田開発が進められた。",
+                    "箱根芦ノ湖の水を駿河側へ引く箱根用水や、関東平野の利根川から水を引き享保期に完成した見沼代用水などの灌漑施設が整備された。",
+                    "新田開発の進展は年貢収入の増加や農業生産力の向上をもたらした一方、入会地（山林・原野）や用水をめぐる村同士の争い（水論・山論）も生じた。"
+                ],
+                explanation: "新田開発には藩営新田・代官見立新田のほか、百姓が共同で開く「村請新田」や、商人の資金力を用いた「町人請負新田」などがありました！"
+            },
+            {
+                category: "7. 農業技術の進歩（農具・肥料・農書） (No.34)",
+                question: "江戸時代における農業技術（農具・肥料・農書）の進歩に関する説明として、誤っているものはどれか？",
+                correctAnswer: "脱穀には「備中鍬」、深耕には「千歯扱」、選別には「踏車」、灌漑には「唐箕・千石簁」がそれぞれ開発・普及した。",
+                dummyAnswers: [
+                    "従来の刈敷・草木灰・下肥などの自給肥料に加え、購入肥料である金肥（きんぴ）として鰯を加工した干鰯（ほしか）や菜種・綿実から搾った油粕が普及した。",
+                    "深耕用の「備中鍬」、脱穀能率を飛躍的に高めた「千歯扱」、風力で籾殻を選別する「唐箕」・網目で選別する「千石簁」、灌漑用の「踏車」などの農具が普及した。",
+                    "筑前福岡藩の農学者・宮崎安貞が各地の農業技術を体系化した農書『農業全書』を著した。"
+                ],
+                explanation: "農具の用途の整理：深耕＝「備中鍬」、脱穀＝「千歯扱」、選別＝「唐箕・千石簁」、灌漑＝「踏車」です！それぞれの役割を正確に覚えましょう。"
+            },
+            {
+                category: "8. 商品作物の栽培（四木三草と各地の特産） (No.34)",
+                question: "商品貨幣経済の発達に伴い栽培が盛んになった商品作物（「四木三草」など）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "「四木」とは木綿・煙草・菜種・藺草の4種を指し、「三草」とは稲・麦・そばの3種を指す。",
+                dummyAnswers: [
+                    "「四木（しもく）」とは桑・楮（こうぞ）・漆・茶の4種の有用樹木を指し、茶は山城（宇治）や駿河などが名産地となった。",
+                    "「三草（さんそう）」とは紅花（出羽最上川流域など）・藍（阿波など）・麻（越後など）の3種の工芸作物を指す。",
+                    "四木三草のほかにも、摂津・河内・尾張・三河の木綿、畿内の菜種、備後の藺草（畳表）、煙草などの栽培が各地で広がった。"
+                ],
+                explanation: "「四木」＝桑・楮・漆・茶、「三草」＝紅花・藍・麻です！木綿・菜種・藺草・煙草と混同しないようにしましょう。"
+            },
+            {
+                category: "9. 林業・水産業・製塩業の発展 (No.34)",
+                question: "江戸時代の林業・水産業・製塩業に関する説明として、誤っているものはどれか？",
+                correctAnswer: "製塩業では従来の入浜塩田が廃止され、潮の満ち引きを一切利用しない自然浜（揚浜）のみが瀬戸内海沿岸に普及した。",
+                dummyAnswers: [
+                    "林業では建築需要の増大に伴い、木曽の檜（尾張藩）や吉野・秋田の杉などの植林・林業が発達した。",
+                    "漁業では紀伊などから伝わった網漁（上方漁法）が各地へ広がり、船や網を所有する網元と雇われて働く網子の制度が発達した。",
+                    "九十九里浜の鰯地曳網（干鰯生産）、土佐の鰹、紀伊・土佐・肥前の鯨、蝦夷地の鰊・昆布が特産となり、製塩では瀬戸内海沿岸で潮の干満を利用する入浜塩田が発達した。"
+                ],
+                explanation: "製塩業では中世の「自然浜（揚浜）」から、瀬戸内海沿岸を中心に潮の干満差を利用する効率的な「入浜塩田」へと発展しました！"
+            },
+            {
+                category: "10. 鉱業の発展（直営鉱山・別子銅山・たたら製鉄） (No.34)",
+                question: "江戸時代の鉱業（金・銀・銅・鉄）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "伊予の別子銅山は江戸幕府が直接経営し、出雲のたたら製鉄はオランダ人技術者が指導した。",
+                dummyAnswers: [
+                    "幕府や諸藩が直営した主要鉱山には、佐渡・伊豆の金山、生野・石見・院内（出羽・秋田藩）の銀山、足尾（下野）・阿仁（出羽・秋田藩）の銅山などがあった。",
+                    "伊予の別子銅山は、大坂の豪商である住友家（泉屋）が民間請負によって開発・経営し、長崎貿易向けの重要な輸出品である銅を産出した。",
+                    "中国山地の出雲地方などでは、良質な砂鉄を木炭で精錬する伝統的な「たたら製鉄」が盛んに行われた。"
+                ],
+                explanation: "伊予の「別子銅山」は、大坂の銅商・住友家（泉屋）による民間請負経営の代表例です！"
+            },
+            {
+                category: "11. 手工業の発展と問屋制家内工業 (No.34)",
+                question: "江戸時代の手工業の生産形態である「問屋制家内工業」に関する説明として、正しいものはどれか？",
+                correctAnswer: "問屋商人が農民や職人（生産者）に原料や道具・資金を前貸しして製品を作らせ、その製品を買い集めて販売する形態である。",
+                dummyAnswers: [
+                    "蒸気機関を備えた大規模な近代工場に数百人の賃金労働者を集め、ベルトコンベアで分業生産を行う形態である。",
+                    "農民がすべての原料を自給し、完成品も都市の問屋を通さず直接オランダ商館へ輸出する形態である。",
+                    "幕府が全国の農村から職人を強制的に江戸城内へ集住させ、無給で日用品を作らせる形態である。"
+                ],
+                explanation: "問屋制家内工業では、問屋が「仕入れ・資金前貸し・販売」を担当し、農民・職人が自宅で「生産」を担当しました。また各藩では特産品の専売制度も進められました。"
+            },
+            {
+                category: "12. 蔵物・納屋物と蔵屋敷・札差 (No.34)",
+                question: "江戸時代の全国的な商品流通（「蔵物」と「納屋物」）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "蔵屋敷に運ばれた蔵物の保管・出納を担当する商人を「掛屋」、代金の出納・管理を担当する商人を「札差」と呼ぶ。",
+                dummyAnswers: [
+                    "大名や幕府が年貢米や専売の特産物を大坂や江戸へ送って販売する商品を「蔵物」といい、農民や商人が独自に流通させる一般商品を「納屋物」という。",
+                    "諸藩は大坂などに「蔵屋敷」を設けて蔵物を売却し、蔵物の保管・出納を「蔵元」、販売代金の出納・管理を「掛屋」という有力商人に委託した。",
+                    "江戸では、幕府の蔵米を受け取る旗本・御家人のために、蔵米の受取・売却や米を担保とした金融を代行する「札差」が浅草に発達した。"
+                ],
+                explanation: "蔵屋敷での保管・出納＝「蔵元」、代金の出納・管理＝「掛屋」、そして江戸浅草で旗本・御家人の蔵米取扱・金融を行ったのが「札差」です！"
+            },
+            {
+                category: "13. 三都の卸売市場と株仲間 (No.34)",
+                question: "大坂・江戸の卸売市場および商業機構（株仲間）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "大坂の魚市場は「堂島」、米市場は「神田」にあり、江戸では「二十四組問屋」が結成された。",
+                dummyAnswers: [
+                    "大坂の三大市場は、堂島の米市場（堂島米会所）・天満の青物市場・雑魚場（ざこば）の魚市場である。",
+                    "江戸の代表的な卸売市場は、日本橋の魚市場（魚河岸）と神田の青物市場（やっちゃ場）である。",
+                    "18世紀以降、幕府は営業の独占を認める代わりに冥加金を上納させる「株仲間」を公認し、江戸の十組問屋や大坂の二十四組問屋が遠隔地取引を担った。"
+                ],
+                explanation: "大坂は「堂島（米）・天満（青物）・雑魚場（魚）」、江戸は「日本橋（魚）・神田（青物）」、そして江戸が「十組問屋」、大坂が「二十四組問屋」です！"
+            },
+            {
+                category: "14. 元禄期〜江戸時代の豪商（三井・鴻池・住友） (No.34)",
+                question: "江戸時代に活躍した代表的な豪商とその事業内容の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "三井高利 ―― 大坂で酒造業と両替商を営み、多くの大名の蔵元・掛屋を兼ねて大名貸を行った。",
+                dummyAnswers: [
+                    "三井高利 ―― 伊勢松坂出身で、江戸に越後屋呉服店を開き「現金掛値なし」の店頭販売や両替商で巨富を築いた。",
+                    "鴻池善右衛門 ―― 大坂で酒造業から両替商へと発展し、多くの諸藩の蔵元・掛屋を務めた。",
+                    "住友家（泉屋） ―― 大坂の銅商として銅精錬（南蛮吹き）や伊予の別子銅山経営を手がけた。"
+                ],
+                explanation: "大坂の酒造業・両替商・蔵元掛屋は「鴻池」、伊勢松坂出身で江戸の越後屋呉服店・両替商を開いたのが「三井」です！"
+            },
+            {
+                category: "15. 三貨制度と金座・銀座・銭座 (No.34)",
+                question: "江戸幕府が鋳造・発行権を独占した「三貨制度（金貨・銀貨・銭貨）」に関する説明として、誤っているものはどれか？",
+                correctAnswer: "銀貨の丁銀・豆板銀は1枚ごとに額面が刻まれた計数貨幣であり、大黒常是の金座で鋳造された。",
+                dummyAnswers: [
+                    "金貨（小判・一分金）は後藤庄三郎が世襲した「金座」で鋳造され、額面で価値が決まる計数貨幣であった。",
+                    "銀貨（丁銀・豆板銀）は大黒常是が世襲した「銀座」で鋳造され、重さを量って取引する秤量（しょうりょう）貨幣であった。",
+                    "銭貨は民間請負の「銭座」で寛永通宝（一文銭など）が鋳造され、江戸の「金遣い」に対して大坂・上方では「銀遣い」が中心であった。"
+                ],
+                explanation: "銀貨（丁銀・豆板銀）は「銀座（大黒常是）」で鋳造され、重さを天秤で量って使う「秤量貨幣」です！"
+            },
+            {
+                category: "16. 両替商（本両替・銭両替）と藩札 (No.34)",
+                question: "江戸時代の金融機関（両替商）および藩札に関する説明として、正しいものはどれか？",
+                correctAnswer: "本両替は金銀の交換・預金・貸付（大名貸）・為替手形の発行などを手がける大金融機関で、大坂の十人両替が著名であり、銭両替は主に金銀と銭貨の小口交換を扱った。",
+                dummyAnswers: [
+                    "銭両替は大名への巨額融資（大名貸）や幕府公金の出納を独占する最高位の金融業者で、本両替は路上で銭の交換のみを行った。",
+                    "藩札は江戸幕府が全国の直轄領（天領）で発行した統一金貨であり、諸藩での発行は一切認められなかった。",
+                    "大坂の十人両替は長崎でオランダ船の貿易額を管理する幕府の役人であった。"
+                ],
+                explanation: "両替商には預金・貸付（大名貸）・為替などを行う大規模な「本両替」（大坂の十人両替など）と、小口の両替を行う「銭両替」がありました。"
+            },
+            {
+                category: "17. 五街道と宿駅制度・関所 (No.34)",
+                question: "江戸幕府が整備した陸上交通（五街道・宿駅制度・関所）に関する説明として、誤っているものはどれか？",
+                correctAnswer: "五街道とは東海道・中山道・甲州道中・日光道中・北陸道の5つを指し、大坂の高麗橋を起点として寺社奉行が管轄した。",
+                dummyAnswers: [
+                    "五街道とは江戸の日本橋を起点とする東海道・中山道・甲州道中・日光道中・奥州道中の5つであり、道中奉行が管轄した。",
+                    "宿場町には人馬の継ぎ立てを差配する「問屋場」が置かれ、交通量が増大すると近隣の農村に人馬の提供を義務づける「助郷（すけごう）」の制が設けられた。",
+                    "宿場には大名や公家が宿泊する「本陣」と一般旅行者が利用する「旅籠屋」があり、箱根や今切（新居）などの関所では「入鉄砲に出女」が厳しく取り締まられた。"
+                ],
+                explanation: "五街道は江戸の日本橋を起点とする「東海道・中山道・甲州道中・日光道中・奥州道中」で、管轄は「道中奉行」です！"
+            },
+            {
+                category: "18. 海上交通（南海路・東廻り・西廻り海運）と豪商 (No.34)",
+                question: "江戸時代の水上交通（海運・河川水運）および飛脚に関する説明として、誤っているものはどれか？",
+                correctAnswer: "角倉了以は東廻り海運と西廻り海運を整備して出羽の年貢米を江戸・大坂へ運び、河村瑞賢は京都の高瀬川や富士川を開削した。",
+                dummyAnswers: [
+                    "江戸〜大坂間の南海路では、日用品・雑貨を運ぶ「菱垣廻船」と、伊丹・灘などの酒を専門に運ぶ「樽廻船」が活躍した。",
+                    "豪商の河村瑞賢は、幕府の命を受けて陸奥〜江戸間の「東廻り海運」と、出羽〜日本海・瀬戸内海〜大坂間の「西廻り海運」（のちの北前船航路）を整備した。",
+                    "豪商の角倉了以は富士川・保津川・高瀬川などの河川水運を開削し、通信制度としては幕府公用の「継飛脚」、諸藩の「大名飛脚」、民間の「町飛脚」が発達した。"
+                ],
+                explanation: "「東廻り海運・西廻り海運・安治川改修」を整備したのが河村瑞賢、「富士川・高瀬川」などの河川航路を開削したのが角倉了以です！"
+            },
+            {
+                category: "19. 三都（江戸・京都・大坂）の発達と性格 (No.34)",
+                question: "江戸時代に「三都」と称された江戸・京都・大坂の特徴に関する説明として、誤っているものはどれか？",
+                correctAnswer: "大坂は人口約100万人を擁する「将軍のお膝元」として政治の中心であり、江戸は「天下の台所」と呼ばれた。",
+                dummyAnswers: [
+                    "江戸は「将軍のお膝元」として大名屋敷や武士・町人が集まり、18世紀前半には人口約100万人に達する世界有数の巨大政治都市となった。",
+                    "京都は天皇・公家や大寺院の本山が集まる宗教都市であるとともに、西陣織や京友禅などの伝統工芸が栄える工業都市（人口約40万）であった。",
+                    "大坂は諸藩の蔵屋敷や問屋・両替商が集積する全国経済の中心として「天下の台所」（人口約35万）と呼ばれた。"
+                ],
+                explanation: "江戸＝「将軍のお膝元」（政治都市・人口約100万）、京都＝宗教都市・工業都市（人口約40万）、大坂＝「天下の台所」（商業都市・人口約35万）です！"
+            },
+            {
+                category: "20. 小判の金含有率の推移（資料読み取り） (No.34)",
+                question: "プリントNo.34に掲載されている「小判の金含有率の推移」に関する説明として、正しいものはどれか？",
+                correctAnswer: "1600年の慶長小判の金含有率は84.29%であったが、1695年の元禄小判で57.37%へと大幅に引き下げられ、その後1714年の正徳小判で84.29%に復帰した。",
+                dummyAnswers: [
+                    "1695年の元禄小判は慶長小判よりも金含有率が高く設定されたため、江戸時代を通じて最も純度の高い小判であった。",
+                    "1714年の正徳小判は元禄小判よりもさらに金含有率を30%以下まで引き下げたため、激しいインフレを招いた。",
+                    "江戸時代を通じて小判の金含有率は1600年から1860年まで一度も変更されず一定であった。"
+                ],
+                explanation: "慶長小判（84.29%）→元禄小判（57.37%へ低下：荻原重秀）→宝永小判（84.29%・軽量化）→正徳小判（84.29%へ復帰：新井白石）→享保小判（86.79%）の流れは資料問題でも頻出です！"
+            },
+            {
+                category: "21. 徳川綱吉と新井白石の政策比較 (No.34)",
+                question: "5代将軍徳川綱吉の政治と、6代家宣・7代家継期の新井白石（正徳の政治）の比較として、正しいものはどれか？",
+                correctAnswer: "綱吉は側用人に柳沢吉保を登用し元禄小判を鋳造したのに対し、家宣・家継期には側用人に間部詮房、侍講に新井白石が登用され、良質な正徳小判の鋳造や海舶互市新例による貿易制限を行った。",
+                dummyAnswers: [
+                    "綱吉は海舶互市新例を発布して長崎貿易を制限し、新井白石は生類憐みの令を新たに制定して全国へ徹底させた。",
+                    "綱吉の時代の側用人は間部詮房であり、新井白石の時代の側用人は柳沢吉保であった。",
+                    "綱吉も新井白石もともに大老・堀田正俊を登用し、武家諸法度から「文武忠孝」の文言を削除した。"
+                ],
+                explanation: "綱吉期＝側用人・柳沢吉保＆勘定奉行・荻原重秀（元禄小判）、家宣・家継期＝側用人・間部詮房＆侍講・新井白石（正徳小判・海舶互市新例・閑院宮家）と対比して整理しましょう！"
+            },
+            {
+                category: "22. 農具・肥料の時代判定と組み合わせ (No.34)",
+                question: "江戸時代における農業の発展を支えた「金肥（購入肥料）」と「新農具」の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "金肥＝干鰯・油粕 ／ 新農具＝備中鍬・千歯扱・唐箕・千石簁・踏車",
+                dummyAnswers: [
+                    "金肥＝刈敷・草木灰 ／ 新農具＝木製耒耜・石包丁・鉄製鎌",
+                    "金肥＝化学肥料（硫安）・過リン酸石灰 ／ 新農具＝トラクター・コンバイン",
+                    "金肥＝鉄鉱石・砂鉄 ／ 新農具＝竜骨車のみ"
+                ],
+                explanation: "中世までの自給肥料（刈敷・草木灰）に加え、江戸時代には商品貨幣経済の浸透により購入肥料である「金肥（干鰯・油粕）」と、備中鍬・千歯扱・唐箕・千石簁・踏車などの新農具が普及しました。"
+            },
+            {
+                category: "23. 商業と都市経済の仕組み（札差・蔵元・掛屋・十人両替） (No.34)",
+                question: "江戸時代の都市商業・金融に関わる役職・商人の説明として、正しいものはどれか？",
+                correctAnswer: "江戸の「札差」は旗本・御家人の蔵米受取・売却や金融を代行し、大坂の「十人両替」は幕府公金の出納や他の両替商の監督を担う最高位の本両替であった。",
+                dummyAnswers: [
+                    "大坂の「札差」は蝦夷地の松前藩とアイヌの交易を独占する場所請負商人であった。",
+                    "江戸の「十人両替」は五街道の宿場で大名の宿泊を世話する本陣の主人であった。",
+                    "「蔵元」と「掛屋」は江戸城内で将軍の食事を調理する幕府の役人であった。"
+                ],
+                explanation: "大坂の「蔵元・掛屋・十人両替」と、江戸浅草の「札差」は都市経済の要となる重要語句です！"
+            },
+            {
+                category: "24. 街道・関所・宿場町の制度 (No.34)",
+                question: "江戸時代の宿場町と街道制度に関する説明として、誤っているものはどれか？",
+                correctAnswer: "「助郷（すけごう）」とは、大名が参勤交代で江戸に滞在している間、幕府から支給される特別手当のことである。",
+                dummyAnswers: [
+                    "幕府は街道の距離を示す目印として1里（約4km）ごとに「一里塚」を築き、榎（えのき）などを植えた。",
+                    "宿場には幕府の公用人馬を継ぎ立てる「問屋場」が置かれ、人馬が不足した際に周囲の村々へ賦課される課役を「助郷（助郷役）」といった。",
+                    "東海道の箱根・今切（新居）や中山道の碓氷・福島などの関所では、江戸への鉄砲の持ち込みと大名妻子の無断帰国（「入鉄砲に出女」）を厳しく監視した。"
+                ],
+                explanation: "「助郷（すけごう）」は、交通量が増えて宿場常備の人馬だけでは不足するときに近隣の農村に人馬の提供を課した制度（農民にとって重い負担）です！"
+            },
+            {
+                category: "25. プリントNo.34 総合確認問題 (No.34)",
+                question: "プリントNo.34「文治政治と経済の発展」の全体像をまとめた説明として、最も適切なものはどれか？",
+                correctAnswer: "5代綱吉から6代家宣・7代家継にかけて儒教的礼楽や学問を重んじる文治政治が頂点に達する一方、新田開発・農業技術改良・商品作物や鉱工業の発展を背景に、三貨制度・両替商・全国海運・三都を中心とする全国的な商品貨幣経済が大きく成長した。",
+                dummyAnswers: [
+                    "綱吉と新井白石は武断政治を復活させてすべての大名を改易し、貨幣経済や商業活動を一切禁止して自給自足経済へ戻した。",
+                    "江戸時代中期の経済は農業生産力が低下したため新田開発は全く行われず、三都の人口も数千人規模まで減少した。",
+                    "三貨制度や五街道・東廻り・西廻り海運はすべて明治政府によって初めて整備され、江戸時代には存在しなかった。"
+                ],
+                explanation: "文治政治の展開（綱吉・新井白石）と、農業・諸産業・商業・貨幣金融・交通・三都の発展という江戸前期〜中期の社会経済の全体像をしっかり定着させましょう！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation card & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Render option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-xl border border-gray-200 bg-white hover:bg-purple-50 hover:border-purple-300 font-bold text-xs md:text-sm text-gray-700 transition-all flex items-center justify-between shadow-sm group';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-purple-700 group-hover:text-white text-gray-500 font-bold text-xs flex items-center justify-center transition-colors shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <span>${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-purple-700 transition-colors ml-2"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-purple-50', 'hover:border-purple-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-rose-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-rose-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：文治政治と経済の発展 完全マスター！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！徳川綱吉・新井白石の文治政治から、新田開発・農具・四木三草・商業・三貨・五街道・海運・三都まで完璧にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-purple-100 text-purple-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！文治政治の展開と江戸時代の産業・交通・流通の仕組みがしっかり身についています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント34要点まとめ」ボタンから、綱吉と新井白石の政策や農具・商業用語の違いを再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'プリントNo.34をもう一度チェック！①綱吉・新井白石の文治政治、②農業・諸産業、③商業・貨幣・交通・三都の3つに分けて整理しよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
